@@ -179,3 +179,23 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# 1. Ignore specific heavy file types EVERYWHERE (root, src, data, etc.)
+*.csv
+*.parquet
+*.db
+*.duckdb
+*.xlsx
+
+# 2. Ignore the data folder content generally...
+data/*
+
+# 3. ...BUT force Git to keep the folder structure itself!
+!data/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# 4. ...AND allow documentation inside data folders
+!data/*.md
+!data/raw/*.md
+!data/processed/*.md
